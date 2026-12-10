@@ -1,0 +1,39 @@
+---
+- name: Actualizar caché e instalar paquetes base
+  ansible.builtin.apt:
+    name: "{{ paquetes_base }}"
+    state: present
+    update_cache: true
+
+- name: Crear los grupos de trabajo
+  ansible.builtin.group:
+    name: "{{ item.grupo }}"
+    state: present
+  loop: "{{ usuarios_equipo }}"
+
+- name: Crear las cuentas del personal
+  ansible.builtin.user:
+    name: "{{ item.nombre }}"
+    groups: "{{ item.grupo }}"
+    append: true
+    shell: /bin/bash
+    password: "{{ pass_usuarios | password_hash('sha512') }}"
+    update_password: on_create
+    state: present
+  loop: "{{ usuarios_equipo }}"
+  no_log: true
+
+- name: Deshabilitar acceso de root por SSH
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PermitRootLogin'
+    line: 'PermitRootLogin no'
+  notify: Reiniciar SSH
+
+- name: Generar el mensaje de bienvenida del sistema
+  ansible.builtin.template:
+    src: motd.j2
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: '0644'

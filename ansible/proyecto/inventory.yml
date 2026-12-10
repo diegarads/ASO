@@ -1,0 +1,9 @@
+all:
+  children:
+    frontends:
+      hosts:
+        shop1:
+        shop2:
+    databases:
+      hosts:
+        db_pedidos:

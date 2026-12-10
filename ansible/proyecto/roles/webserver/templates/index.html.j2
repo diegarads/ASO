@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ empresa }}</title>
+</head>
+<body>
+    <h1>{{ empresa }} - Tienda Online</h1>
+    <p>Servido desde: <strong>{{ ansible_facts['hostname'] }}</strong> ({{ inventory_hostname }})</p>
+{% if modo_mantenimiento %}
+    <p><strong>AVISO:</strong> Este nodo está actualmente en modo mantenimiento.</p>
+{% else %}
+    <h2>Variedades de temporada disponibles:</h2>
+    <ul>
+    {% for variedad in variedades_naranja %}
+        <li>{{ variedad }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+</body>
+</html>

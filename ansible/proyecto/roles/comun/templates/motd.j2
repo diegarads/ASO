@@ -1,0 +1,9 @@
+================================================================
+  BIENVENIDO A {{ empresa | upper }}
+================================================================
+  Servidor : {{ ansible_facts['hostname'] }} ({{ inventory_hostname }})
+  Sistema  : {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} ({{ ansible_facts['architecture'] }})
+  Rol      : {{ 'Servidor Web Frontend' if 'frontends' in group_names else 'Servidor Base de Datos' }}
+================================================================
+  Acceso gestionado de forma centralizada mediante Ansible.
+================================================================

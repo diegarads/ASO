@@ -1,0 +1,38 @@
+---
+- name: Instalar Apache2
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+
+- name: Crear el directorio raíz de la tienda
+  ansible.builtin.file:
+    path: "{{ raiz_web }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Desplegar la página principal de la tienda
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ raiz_web }}/index.html"
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Configurar el VirtualHost de la tienda
+  ansible.builtin.template:
+    src: tienda.conf.j2
+    dest: /etc/apache2/sites-available/000-default.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - Comprobar configuración de Apache
+    - Recargar Apache
+
+- name: Asegurar que Apache2 está arrancado y habilitado
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true

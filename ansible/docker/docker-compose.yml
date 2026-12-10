@@ -1,0 +1,26 @@
+services:
+  control:
+    build: { context: ., dockerfile: Dockerfile.control }
+    container_name: llosa-control
+    hostname: control
+    volumes: ["../proyecto:/workspace/proyecto"]
+    networks: [llosa-net]
+    depends_on: [shop1, shop2, db_pedidos]
+  shop1:
+    build: { context: ., dockerfile: Dockerfile.nodo }
+    container_name: llosa-shop1
+    hostname: shop1
+    networks: [llosa-net]
+  shop2:
+    build: { context: ., dockerfile: Dockerfile.nodo }
+    container_name: llosa-shop2
+    hostname: shop2
+    networks: [llosa-net]
+  db_pedidos:
+    build: { context: ., dockerfile: Dockerfile.nodo }
+    container_name: llosa-db
+    hostname: db_pedidos
+    networks: [llosa-net]
+networks:
+  llosa-net:
+    driver: bridge

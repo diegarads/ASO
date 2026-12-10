@@ -1,0 +1,10 @@
+---
+- name: Comprobar configuración de Apache
+  ansible.builtin.command:
+    cmd: apache2ctl configtest
+  changed_when: false
+
+- name: Recargar Apache
+  ansible.builtin.service:
+    name: apache2
+    state: reloaded

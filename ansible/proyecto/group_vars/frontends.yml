@@ -1,0 +1,7 @@
+raiz_web: /var/www/llosa
+correo_admin: soporte@naranjaslallosa.es
+modo_mantenimiento: false
+variedades_naranja:
+  - Navelina
+  - Clemenules
+  - Valencia Late

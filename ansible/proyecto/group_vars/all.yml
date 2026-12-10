@@ -1,0 +1,10 @@
+empresa: Naranjas la Llosa
+paquetes_base:
+  - curl
+  - htop
+  - tree
+usuarios_equipo:
+  - nombre: gestor_web
+    grupo: operaciones
+  - nombre: gestor_pedidos
+    grupo: almacen
